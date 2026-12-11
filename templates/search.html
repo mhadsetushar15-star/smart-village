@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Village QR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf3ee;
+            text-align: center;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+        h1 { color: #176b3a; }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 25px;
+        }
+        p { color: #555; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌿 Smart Village</h1>
+        <h3>Scan to Explore Village</h3>
+
+        <div id="qrcode"></div>
+
+        <p>Scan this QR code using your mobile phone.</p>
+        <p>It will open the Village Search Page.</p>
+    </div>
+
+    <script>
+        new QRCode(document.getElementById("qrcode"), {
+            text: "{{ search_url }}",
+            width: 230,
+            height: 230
+        });
+    </script>
+</body>
+</html>
