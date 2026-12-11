@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Village</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf3ee;
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            color: #176b3a;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            color: #666;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #10532c;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 25px;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f7f2;
+            border-radius: 10px;
+        }
+
+        #results {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Smart Village</h1>
+    <h3>Village Information & Navigation</h3>
+
+    <div id="qrSection">
+        <h3>Scan QR Code</h3>
+        <p>Scan this QR code using your mobile phone.</p>
+
+        <div id="qrcode"></div>
+
+        <p id="message">QR Code Loading...</p>
+    </div>
+
+    <div id="searchSection" style="display:none;">
+
+        <h2>🔍 Search Your Destination</h2>
+
+        <p>Find important places in our village.</p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Hospital, School, Gram Panchayat..."
+        >
+
+        <button onclick="searchPlace()">Search</button>
+
+        <div class="result">
+            <h3>Search Results</h3>
+            <div id="results">
+                Search for a village location.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // QR Code: Opens this website
+    function generateQR() {
+
+        const websiteURL = window.location.origin;
+
+        document.getElementById("qrcode").innerHTML = "";
+
+        new QRCode(document.getElementById("qrcode"), {
+            text: websiteURL,
+            width: 220,
+            height: 220
+        });
+
+        document.getElementById("message").innerText =
+            "QR Code Generated Successfully!";
+    }
+
+    // Show search page when opened on mobile
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("page") === "search") {
+        document.getElementById("qrSection").style.display = "none";
+        document.getElementById("searchSection").style.display = "block";
+    }
+
+    // Search function (locations will be added later)
+    function searchPlace() {
+
+        const place = document.getElementById("searchInput")
+            .value.trim().toLowerCase();
+
+        const results = document.getElementById("results");
+
+        if (place === "") {
+            results.innerText = "Please enter a place name.";
+            return;
+        }
+
+        const locations = [
+            "Hospital",
+            "School",
+            "Gram Panchayat",
+            "Bus Stop",
+            "Temple",
+            "Water Tank"
+        ];
+
+        const matches = locations.filter(item =>
+            item.toLowerCase().includes(place)
+        );
+
+        if (matches.length > 0) {
+            results.innerHTML = matches.map(item =>
+                "<p>📍 " + item + "</p>"
+            ).join("");
+        } else {
+            results.innerText = "Location not found. Please try another name.";
+        }
+    }
+
+    // Generate QR when page loads
+    window.onload = generateQR;
+
+</script>
+
+</body>
+</html>
