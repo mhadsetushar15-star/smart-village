@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Village Map</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .map-container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 25px auto;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .map-container img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .note {
+            text-align: center;
+            color: #555;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SMART VILLAGE DIGITAL MAP</h2>
+    <p>Explore Our Smart Village</p>
+</header>
+
+<div class="map-container">
+    <img src="{{ url_for('static', filename='images/village.jpg') }}"
+         alt="Smart Village Model Map">
+</div>
+
+<div class="note">
+    <p>Village locations and navigation will be added here.</p>
+</div>
+
+</body>
+</html>
