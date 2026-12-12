@@ -1,66 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Smart Village QR</title>
 
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial;
             background: #eaf3ee;
             text-align: center;
-            padding: 30px 15px;
+            padding: 30px;
         }
 
         .container {
             background: white;
             max-width: 450px;
             margin: auto;
-            padding: 30px 20px;
+            padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 15px #0002;
         }
 
-        h1 {
-            color: #176b3a;
-        }
+        h1 { color: #176b3a; }
 
-        .qr-image {
-            width: 250px;
-            height: 250px;
+        img {
+            width: 230px;
+            height: 230px;
             margin: 20px auto;
-            display: block;
-        }
-
-        p {
-            color: #555;
         }
     </style>
 </head>
 
 <body>
+    <div class="container">
+        <h1>🌿 Smart Village</h1>
+        <h3>Scan to Explore Village</h3>
 
-<div class="container">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="Smart Village QR Code">
 
-    <h1>🌿 Smart Village</h1>
-
-    <h3>Scan to Explore Village</h3>
-
-    <img
-        class="qr-image"
-        src="data:image/png;base64,{{ qr_code }}"
-        alt="Smart Village QR Code">
-
-    <p>Scan this QR Code using your mobile phone.</p>
-
-    <p>Explore your village easily!</p>
-
-</div>
-
+        <p>Scan this QR code using your mobile phone.</p>
+        <p>It will open the Village Search Page.</p>
+    </div>
 </body>
 </html>
-
 
