@@ -4,51 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Village QR</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <title>Smart Village Search</title>
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background: #eaf3ee;
             text-align: center;
-            padding: 30px;
+            padding: 30px 15px;
         }
+
         .container {
             background: white;
-            max-width: 450px;
+            max-width: 500px;
             margin: auto;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             box-shadow: 0 4px 15px #0002;
         }
-        h1 { color: #176b3a; }
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            margin: 25px;
+
+        h1 {
+            color: #176b3a;
         }
-        p { color: #555; }
+
+        input {
+            width: 90%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: #176b3a;
+        }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>🌿 Smart Village</h1>
-        <h3>Scan to Explore Village</h3>
 
-        <div id="qrcode"></div>
+<div class="container">
 
-        <p>Scan this QR code using your mobile phone.</p>
-        <p>It will open the Village Search Page.</p>
-    </div>
+    <h1>🌿 Smart Village</h1>
 
-    <script>
-        new QRCode(document.getElementById("qrcode"), {
-            text: "{{ search_url }}",
-            width: 230,
-            height: 230
-        });
-    </script>
+    <h3>Search Your Village Location</h3>
+
+    <form onsubmit="searchPlace(event)">
+
+        <input
+            id="place"
+            type="text"
+            placeholder="Search Hospital, School, Gram Panchayat..."
+            required>
+
+        <br>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function searchPlace(event) {
+
+    event.preventDefault();
+
+    const place = document.getElementById("place").value.trim();
+
+    document.getElementById("result").innerText =
+        "You searched for: " + place +
+        ". Village map locations will be added soon.";
+
+}
+
+</script>
+
 </body>
 </html>
+
