@@ -1,54 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Village QR</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Village Search</title>
 
     <style>
         body {
             font-family: Arial;
             background: #eaf3ee;
             text-align: center;
-            padding: 30px;
+            padding: 30px 15px;
         }
+
         .container {
             background: white;
             max-width: 450px;
-            margin: auto;
+            margin: 50px auto;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px #0002;
         }
+
         h1 { color: #176b3a; }
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            margin: 25px;
+
+        input {
+            width: 90%;
+            padding: 14px;
+            margin: 20px 0;
+            box-sizing: border-box;
         }
-        p { color: #555; }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 14px 30px;
+            border: 0;
+            border-radius: 8px;
+        }
     </style>
 </head>
 
 <body>
     <div class="container">
         <h1>🌿 Smart Village</h1>
-        <h3>Scan to Explore Village</h3>
+        <h3>Find Your Village Location</h3>
 
-        <div id="qrcode"></div>
+        <form action="/map" method="GET">
+            <input name="place"
+            placeholder="Enter Hospital, School or House No."
+            required>
 
-        <p>Scan this QR code using your mobile phone.</p>
-        <p>It will open the Village Search Page.</p>
+            <br>
+            <button type="submit">Search Location</button>
+        </form>
     </div>
-
-    <script>
-        new QRCode(document.getElementById("qrcode"), {
-            text: "{{ search_url }}",
-            width: 230,
-            height: 230
-        });
-    </script>
 </body>
 </html>
