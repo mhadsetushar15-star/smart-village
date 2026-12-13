@@ -220,19 +220,66 @@ button {
 
 <script>
 
+
 const routes = {
-    "Hospital": "M500 900 L500 650 L630 420 L700 300",
-    "School": "M500 900 L500 650 L320 650 L270 130",
-    "Houses": "M500 900 L500 650 L320 650 L190 390",
-    "Farming": "M500 900 L500 650 L630 420 L830 380",
-    "Water Tank": "M500 900 L500 750 L340 700",
-    "Waste Management": "M500 900 L350 900 L240 860",
-    "Gram Panchayat": "M500 900 L500 650 L700 300 L840 120",
-    "Rainwater Harvesting": "M500 900 L650 850 L860 760",
-    "Temple": "M500 900 L500 650 L450 250",
-    "Drip Irrigation System": "M500 900 L600 800 L780 550",
-    "Hydropower Research": "M500 900 L550 800 L620 700"
+
+    "School": {
+        road: "M750 1100 L750 780 C750 740 720 720 680 720 L470 720 C440 720 425 700 425 670 L425 300",
+        connector: "M425 300 L425 220"
+    },
+
+    "Houses": {
+        road: "M750 1100 L750 780 C750 740 720 720 680 720 L470 720 C440 720 425 700 425 670 L425 500",
+        connector: "M425 500 L300 500"
+    },
+
+    "Hospital": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420 L1100 420",
+        connector: "M1100 420 L1100 270 L1050 230"
+    },
+
+    "Gram Panchayat": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420 L1250 420",
+        connector: "M1250 420 L1250 230"
+    },
+
+    "Farming": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420 L1250 420",
+        connector: "M1250 420 L1280 500"
+    },
+
+    "Temple": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420",
+        connector: "M960 420 L850 340 L760 320"
+    },
+
+    "Water Tank": {
+        road: "M750 1100 L750 780 C750 740 720 720 680 720 L470 720",
+        connector: "M470 720 L470 850 L550 850"
+    },
+
+    "Waste Management": {
+        road: "M750 1100 L750 780 C750 740 720 720 680 720 L470 720",
+        connector: "M470 720 L390 850 L300 1000"
+    },
+
+    "Rainwater Harvesting": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420 L1250 420",
+        connector: "M1250 420 L1300 700 L1300 900"
+    },
+
+    "Drip Irrigation System": {
+        road: "M750 1100 L750 780 C750 740 770 700 790 660 C810 620 830 580 850 540 C880 490 920 450 960 420 L1250 420",
+        connector: "M1250 420 L1220 620"
+    },
+
+    "Hydropower Research": {
+        road: "M750 1100 L750 780",
+        connector: "M750 780 L850 850 L950 850"
+    }
+
 };
+
 
 function showRoute() {
     const place = document.getElementById("destination").value;
