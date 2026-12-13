@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shirgaon Smart Village Map</title>
+<title>Shirgaon Smart Village Navigation</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -30,46 +30,50 @@ header {
 
 .panel {
     background: white;
-    padding: 15px;
+    padding: 16px;
     border-radius: 12px;
     margin-bottom: 15px;
 }
 
 select, button {
-    padding: 12px;
+    width: 100%;
+    padding: 13px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 select {
-    width: 100%;
     border: 1px solid #aaa;
     margin: 8px 0;
-}
-
-button {
-    cursor: pointer;
-}
-
-.show-btn {
-    width: 100%;
-    background: #176b45;
-    color: white;
-    border: none;
-}
-
-.map-area {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 12px;
     background: white;
 }
 
+button {
+    border: none;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+}
+
+.info {
+    text-align: center;
+    font-weight: bold;
+    color: #176b45;
+    padding: 12px 0 0;
+}
+
+.map-area {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+}
+
 .map-area img {
-    display: block;
     width: 100%;
     height: auto;
+    display: block;
 }
 
 .map-area svg {
@@ -80,10 +84,19 @@ button {
     pointer-events: none;
 }
 
-.road-route {
+.route-outline {
+    fill: none;
+    stroke: white;
+    stroke-width: 15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: none;
+}
+
+.route {
     fill: none;
     stroke: #ed2929;
-    stroke-width: 8;
+    stroke-width: 9;
     stroke-linecap: round;
     stroke-linejoin: round;
     display: none;
@@ -92,55 +105,26 @@ button {
 .connector {
     fill: none;
     stroke: #ff9b24;
-    stroke-width: 7;
+    stroke-width: 8;
     stroke-linecap: round;
     stroke-dasharray: 12 9;
     display: none;
 }
 
-.marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    background: #176b45;
-    color: white;
-    border: 2px solid white;
-    border-radius: 20px;
-    padding: 5px 8px;
-    font-size: 10px;
-    font-weight: bold;
-    white-space: nowrap;
-    box-shadow: 0 2px 6px #0005;
+.route-dot {
+    stroke: white;
+    stroke-width: 5;
 }
 
-.marker.active {
-    background: #e32626;
-    transform: translate(-50%, -50%) scale(1.12);
-}
-
-.info {
-    text-align: center;
-    color: #176b45;
-    font-weight: bold;
-    padding: 12px;
-}
-
-.legend {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    padding: 10px 0;
-}
-
-.red-line { color: #ed2929; }
-.orange-line { color: #d98213; }
+.start-dot { fill: #176b45; }
+.end-dot { fill: #ed2929; }
 
 .back {
     display: inline-block;
     margin: 15px;
     padding: 12px 20px;
-    background: #176b45;
     color: white;
+    background: #176b45;
     text-decoration: none;
     border-radius: 8px;
 }
@@ -151,7 +135,7 @@ button {
 
 <header>
     <h2>🌿 SHIRGAON SMART VILLAGE</h2>
-    <p>Village Route Navigation</p>
+    <p>Smart Village Route Navigation</p>
 </header>
 
 <div class="container">
@@ -174,246 +158,32 @@ button {
         <option>Hydropower Research</option>
     </select>
 
-    <button class="show-btn" onclick="showRoute()">
-        Show Route
-    </button>
+    <button onclick="showRoute()">Show Route</button>
 
     <div class="info" id="message">
         Starting Point: Main Entrance
-    </div>
-
-    <div class="legend">
-        <span class="red-line">━ Red: Main Road Route</span>
-        <span class="orange-line">┄ Orange: Location Connector</span>
     </div>
 </div>
 
 <div class="map-area">
 
-<img
-src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-13 at 12.17.57.jpeg') }}"
-alt="Shirgaon Smart Village Map">
+    <img
+    src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-13 at 12.17.57.jpeg') }}"
+    alt="Shirgaon Smart Village Map">
 
-<svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-    <path id="roadRoute" class="road-route"></path>
-    <path id="connector" class="connector"></path>
-</svg>
+    <svg viewBox="0 0 1408 1056" preserveAspectRatio="none">
 
-<button class="marker" style="left:51%;top:94%"
-data-place="Main Entrance">MAIN GATE</button>
+        <path id="outline" class="route-outline"></path>
+        <path id="roadRoute" class="route"></path>
+        <path id="connector" class="connector"></path>
 
-<button class="marker" style="left:30%;top:15%"
-data-place="School">SCHOOL</button>
+        <circle class="route-dot start-dot"
+        cx="750" cy="980" r="13"/>
 
-<button class="marker" style="left:70%;top:15%"
-data-place="Hospital">HOSPITAL</button>
+        <circle id="endDot" class="route-dot end-dot"
+        cx="750" cy="980" r="13" style="display:none"/>
 
-<button class="marker" style="left:88%;top:16%"
-data-place="Gram Panchayat">GRAM PANCHAYAT</button>
-
-<button class="marker" style="left:23%;top:46%"
-data-place="Houses">HOUSES</button>
-
-<button class="marker" style="left:85%;top:45%"
-data-place="Farming">FARMING</button>
-
-<button class="marker" style="left:83%;top:65%"
-data-place="Drip Irrigation System">DRIP IRRIGATION</button>
-
-<button class="marker" style="left:66%;top:80%"
-data-place="Hydropower Research">HYDROPOWER</button>
-
-<button class="marker" style="left:88%;top:85%"
-data-place="Rainwater Harvesting">RAINWATER</button>
-
-<button class="marker" style="left:39%;top:82%"
-data-place="Water Tank">WATER TANK</button>
-
-<button class="marker" style="left:25%;top:96%"
-data-place="Waste Management">WASTE</button>
-
-<button class="marker" style="left:49%;top:31%"
-data-place="Temple">TEMPLE</button>
-
-</div>
-
-<center>
-<a class="back" href="{{ url_for('search') }}">
-← Back to Search
-</a>
-</center>
-
-</div>
-
-<script>
-const mainRoad =
-"M 510 950 L 510 780 C 510 735 495 710 460 700 L 300 700 L 300 300";
-
-const bridgeRoad =
-"M 510 780 C 515 735 540 680 570 630 C 600 570 625 520 670 470 C 710 420 750 385 800 370 L 930 370";
-
-const routes = {
-
-"School": {
-road: mainRoad,
-connector: "M 300 300 L 300 180"
-},
-
-"Houses": {
-road: "M 510 950 L 510 780 C 510 735 495 710 460 700 L 300 700 L 300 450",
-connector: "M 300 450 L 230 460"
-},
-
-"Temple": {
-road: bridgeRoad,
-connector: "M 670 470 L 570 350 L 490 310"
-},
-
-"Hospital": {
-road: bridgeRoad,
-connector: "M 800 370 L 800 240 L 700 170"
-},
-
-"Gram Panchayat": {
-road: bridgeRoad,
-connector: "M 930 370 L 930 240 L 880 170"
-},
-
-"Farming": {
-road: bridgeRoad,
-connector: "M 930 370 L 870 450"
-},
-
-"Drip Irrigation System": {
-road: bridgeRoad,
-connector: "M 930 370 L 900 520 L 830 650"
-},
-
-"Hydropower Research": {
-road: "M 510 950 L 510 780",
-connector: "M 510 780 L 660 800"
-},
-
-"Rainwater Harvesting": {
-road: bridgeRoad,
-connector: "M 930 370 L 930 600 L 880 850"
-},
-
-"Water Tank": {
-road: "M 510 950 L 510 780",
-connector: "M 510 780 L 390 820"
-},
-
-"Waste Management": {
-road: "M 510 950 L 510 900",
-connector: "M 510 900 L 250 950"
-}
-
-};
-
-function showRoute() {
-    const place = document.getElementById("destination").value;
-    const road = document.getElementById("roadRoute");
-    const connector = document.getElementById("connector");
-    const message = document.getElementById("message");
-
-    document.querySelectorAll(".marker").forEach(marker => {
-        marker.classList.remove("active");
-    });
-
-    if (!place || !routes[place]) {
-        road.style.display = "none";
-        connector.style.display = "none";
-        message.textContent = "Please select a location.";
-        return;
-    }
-
-    road.setAttribute("d", routes[place].road);
-    connector.setAttribute("d", routes[place].connector);
-
-    road.style.display = "block";
-    connector.style.display = "block";
-
-    message.textContent = "Main Entrance → " + place;
-
-    document.querySelectorAll(".marker").forEach(marker => {
-        if (marker.dataset.place === place) {
-            marker.classList.add("active");
-        }
-    });
-}
-
-document.querySelectorAll(".marker").forEach(marker => {
-    marker.addEventListener("click", () => {
-        const place = marker.dataset.place;
-
-        if (place === "Main Entrance") {
-            document.getElementById("destination").value = "";
-            document.getElementById("roadRoute").style.display = "none";
-            document.getElementById("connector").style.display = "none";
-            document.getElementById("message").textContent =
-                "Starting Point: Main Entrance";
-            return;
-        }
-
-        document.getElementById("destination").value = place;
-        showRoute();
-    });
-});
-
-const initialPlace = new URLSearchParams(location.search).get("place");
-
-if (initialPlace) {
-    const dropdown = document.getElementById("destination");
-    const match = [...dropdown.options].find(option =>
-        option.value.toLowerCase() === initialPlace.trim().toLowerCase()
-    );
-
-    if (match) {
-        dropdown.value = match.value;
-        showRoute();
-    }
-}
-</script>
-
-</body>
-</html>
-
-    data-place="Main Entrance">MAIN GATE</button>
-
-    <button class="marker" style="left:27%;top:13%"
-    data-place="School">SCHOOL</button>
-
-    <button class="marker" style="left:67%;top:11%"
-    data-place="Hospital">HOSPITAL</button>
-
-    <button class="marker" style="left:84%;top:12%"
-    data-place="Gram Panchayat">GRAM PANCHAYAT</button>
-
-    <button class="marker" style="left:19%;top:39%"
-    data-place="Houses">HOUSES</button>
-
-    <button class="marker" style="left:83%;top:38%"
-    data-place="Farming">FARMING</button>
-
-    <button class="marker" style="left:86%;top:76%"
-    data-place="Rainwater Harvesting">RAINWATER</button>
-
-    <button class="marker" style="left:34%;top:70%"
-    data-place="Water Tank">WATER TANK</button>
-
-    <button class="marker" style="left:24%;top:86%"
-    data-place="Waste Management">WASTE</button>
-
-    <button class="marker" style="left:45%;top:25%"
-    data-place="Temple">TEMPLE</button>
-
-    <button class="marker" style="left:78%;top:55%"
-    data-place="Drip Irrigation System">DRIP IRRIGATION</button>
-
-    <button class="marker" style="left:62%;top:70%"
-    data-place="Hydropower Research">HYDROPOWER</button>
-
+    </svg>
 </div>
 
 <center>
@@ -427,67 +197,120 @@ if (initialPlace) {
 <script>
 
 const routes = {
-    "Hospital": "M500 900 L500 650 L630 420 L700 300",
-    "School": "M500 900 L500 650 L320 650 L270 130",
-    "Houses": "M500 900 L500 650 L320 650 L190 390",
-    "Farming": "M500 900 L500 650 L630 420 L830 380",
-    "Water Tank": "M500 900 L500 750 L340 700",
-    "Waste Management": "M500 900 L350 900 L240 860",
-    "Gram Panchayat": "M500 900 L500 650 L700 300 L840 120",
-    "Rainwater Harvesting": "M500 900 L650 850 L860 760",
-    "Temple": "M500 900 L500 650 L450 250",
-    "Drip Irrigation System": "M500 900 L600 800 L780 550",
-    "Hydropower Research": "M500 900 L550 800 L620 700"
+
+"School": {
+road: "M750 980 L750 780 C750 745 735 725 700 720 L470 720 C440 720 425 700 425 670 L425 320",
+connector: "M425 320 C420 285 410 245 410 205",
+end: [410,205]
+},
+
+"Houses": {
+road: "M750 980 L750 780 C750 745 735 725 700 720 L470 720 C440 720 425 700 425 670 L425 490",
+connector: "M425 490 C390 490 350 490 320 490",
+end: [320,490]
+},
+
+"Temple": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455",
+connector: "M930 455 C875 430 820 390 760 350 L690 345",
+end: [690,345]
+},
+
+"Hospital": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455 C960 425 990 400 1030 390 L1000 390",
+connector: "M1000 390 C1000 335 995 270 990 210",
+end: [990,210]
+},
+
+"Gram Panchayat": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455 C960 425 990 400 1030 390 L1170 390",
+connector: "M1170 390 C1190 340 1200 275 1190 210",
+end: [1190,210]
+},
+
+"Farming": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455 C960 425 990 400 1030 390 L1170 390",
+connector: "M1170 390 C1180 425 1180 465 1190 500",
+end: [1190,500]
+},
+
+"Drip Irrigation System": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455 C960 425 990 400 1030 390 L1170 390",
+connector: "M1170 390 C1170 470 1150 560 1140 650",
+end: [1140,650]
+},
+
+"Hydropower Research": {
+road: "M750 980 L750 780",
+connector: "M750 780 C790 790 845 800 900 810",
+end: [900,810]
+},
+
+"Rainwater Harvesting": {
+road: "M750 980 L750 780 C750 735 755 700 780 665 C805 625 825 590 850 555 C875 520 900 485 930 455 C960 425 990 400 1030 390 L1170 390",
+connector: "M1170 390 C1220 500 1230 660 1230 820",
+end: [1230,820]
+},
+
+"Water Tank": {
+road: "M750 980 L750 780",
+connector: "M750 780 C700 800 620 820 540 820",
+end: [540,820]
+},
+
+"Waste Management": {
+road: "M750 980 L750 780 C750 745 735 725 700 720 L470 720 L425 720",
+connector: "M425 720 C400 800 390 900 390 980",
+end: [390,980]
+}
+
 };
 
 function showRoute() {
+
     const place = document.getElementById("destination").value;
-    const route = document.getElementById("route");
+
+    const road = document.getElementById("roadRoute");
+    const outline = document.getElementById("outline");
+    const connector = document.getElementById("connector");
+    const endDot = document.getElementById("endDot");
     const message = document.getElementById("message");
 
-    document.querySelectorAll(".marker").forEach(marker => {
-        marker.classList.remove("active");
-    });
-
-    if (!place) {
-        route.style.display = "none";
+    if (!place || !routes[place]) {
+        road.style.display = "none";
+        outline.style.display = "none";
+        connector.style.display = "none";
+        endDot.style.display = "none";
         message.textContent = "Please select a location.";
         return;
     }
 
-    route.setAttribute("d", routes[place]);
-    route.style.display = "block";
+    const selected = routes[place];
+
+    road.setAttribute("d", selected.road);
+    outline.setAttribute("d", selected.road);
+
+    connector.setAttribute("d", selected.connector);
+
+    road.style.display = "block";
+    outline.style.display = "block";
+    connector.style.display = "block";
+
+    endDot.setAttribute("cx", selected.end[0]);
+    endDot.setAttribute("cy", selected.end[1]);
+    endDot.style.display = "block";
 
     message.textContent = "Main Entrance → " + place;
-
-    document.querySelectorAll(".marker").forEach(marker => {
-        if (marker.dataset.place === place) {
-            marker.classList.add("active");
-        }
-    });
 }
 
-document.querySelectorAll(".marker").forEach(marker => {
-    marker.addEventListener("click", () => {
-        const place = marker.dataset.place;
-        if (place === "Main Entrance") {
-            document.getElementById("destination").value = "";
-            document.getElementById("route").style.display = "none";
-            document.getElementById("message").textContent =
-                "Starting Point: Main Entrance";
-            return;
-        }
-        document.getElementById("destination").value = place;
-        showRoute();
-    });
-});
-
-const initialPlace = new URLSearchParams(location.search).get("place");
+const initialPlace =
+new URLSearchParams(window.location.search).get("place");
 
 if (initialPlace) {
     const dropdown = document.getElementById("destination");
-    const match = [...dropdown.options].find(
-        option => option.value.toLowerCase() === initialPlace.trim().toLowerCase()
+
+    const match = [...dropdown.options].find(option =>
+        option.value.toLowerCase() === initialPlace.trim().toLowerCase()
     );
 
     if (match) {
