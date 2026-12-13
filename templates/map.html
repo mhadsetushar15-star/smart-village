@@ -1,62 +1,317 @@
+<
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Village Map</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #eef2f7;
-        }
+<title>Shirgaon Smart Village Navigation</title>
 
-        header {
-            background: #176b45;
-            color: white;
-            padding: 18px;
-            text-align: center;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        .map-container {
-            width: 95%;
-            max-width: 1000px;
-            margin: 25px auto;
-            background: white;
-            padding: 12px;
-            border-radius: 12px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3ef;
+}
 
-        .map-container img {
-            width: 100%;
-            display: block;
-            border-radius: 8px;
-        }
+header {
+    background: #176b45;
+    color: white;
+    text-align: center;
+    padding: 16px;
+}
 
-        .note {
-            text-align: center;
-            color: #555;
-            padding: 12px;
-        }
-    </style>
+.container {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 12px;
+}
+
+.panel {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+select, button {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    font-size: 15px;
+}
+
+select {
+    width: 100%;
+    margin: 8px 0;
+}
+
+button {
+    background: #176b45;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.map-area {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: white;
+}
+
+.map-area img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-area svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.route {
+    fill: none;
+    stroke: #ff2020;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 15 9;
+    display: none;
+}
+
+.marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #176b45;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    padding: 7px 9px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 7px #0005;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.marker.active {
+    background: #e52c2c;
+}
+
+.info {
+    text-align: center;
+    color: #176b45;
+    font-weight: bold;
+    padding: 12px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 12px;
+    color: white;
+    background: #176b45;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
-    <h2>SMART VILLAGE DIGITAL MAP</h2>
-    <p>Explore Our Smart Village</p>
+    <h2>🌿 SHIRGAON SMART VILLAGE</h2>
+    <p>Digital Village Navigation</p>
 </header>
 
-<div class="map-container">
-    <img src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-13 at 12.17.57.jpeg') }}"
-         alt="Smart Village Model Map">
+<div class="container">
+
+    <div class="panel">
+        <h3>📍 Select Your Destination</h3>
+
+        <select id="destination">
+            <option value="">Select Location</option>
+            <option>School</option>
+            <option>Hospital</option>
+            <option>Gram Panchayat</option>
+            <option>Residential Area</option>
+            <option>Water Tank</option>
+            <option>Agricultural Filtration Unit</option>
+            <option>Rainwater Harvesting Tank</option>
+            <option>Biogas Tank</option>
+            <option>Biogas Shed</option>
+            <option>Waste Water Purification Tank</option>
+            <option>Road Bridge</option>
+        </select>
+
+        <button onclick="showRoute()">Show Route</button>
+
+        <div class="info" id="message">
+            Starting Point: Main Entrance, Shirgaon
+        </div>
+    </div>
+
+    <div class="map-area">
+
+        <img
+        src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-13 at 12.17.57.jpeg') }}"
+        alt="Shirgaon Smart Village Map">
+
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path id="route" class="route"/>
+        </svg>
+
+        <button class="marker" style="left:50%;top:90%"
+        onclick="selectPlace('Main Entrance')">MAIN GATE</button>
+
+        <button class="marker" style="left:27%;top:13%"
+        onclick="selectPlace('School')">SCHOOL</button>
+
+        <button class="marker" style="left:67%;top:11%"
+        onclick="selectPlace('Hospital')">HOSPITAL</button>
+
+        <button class="marker" style="left:84%;top:12%"
+        onclick="selectPlace('Gram Panchayat')">GRAM PANCHAYAT</button>
+
+        <button class="marker" style="left:19%;top:39%"
+        onclick="selectPlace('Residential Area')">HOUSES</button>
+
+        <button class="marker" style="left:83%;top:38%"
+        onclick="selectPlace('Agricultural Filtration Unit')">AGRICULTURE</button>
+
+        <button class="marker" style="left:86%;top:76%"
+        onclick="selectPlace('Rainwater Harvesting Tank')">RAINWATER</button>
+
+        <button class="marker" style="left:34%;top:70%"
+        onclick="selectPlace('Biogas Tank')">BIOGAS TANK</button>
+
+        <button class="marker" style="left:24%;top:86%"
+        onclick="selectPlace('Waste Water Purification Tank')">WASTE WATER</button>
+
+        <button class="marker" style="left:53%;top:21%"
+        onclick="selectPlace('Road Bridge')">ROAD BRIDGE</button>
+
+    </div>
+
+    <center>
+        <a class="back" href="{{ url_for('search') }}">
+            ← Back to Search
+        </a>
+    </center>
+
 </div>
 
-<div class="note">
-    <p>Village locations and navigation will be added here.</p>
-</div>
+<script>
+
+const routes = {
+
+    "School":
+    "M500 900 L500 650 L320 650 L320 260",
+
+    "Residential Area":
+    "M500 900 L500 650 L320 650 L320 390",
+
+    "Hospital":
+    "M500 900 L500 650 Q500 510 630 420 Q700 350 700 300 L900 300 L900 180",
+
+    "Gram Panchayat":
+    "M500 900 L500 650 Q500 510 630 420 Q700 350 700 300 L900 300 L900 140 L850 100",
+
+    "Agricultural Filtration Unit":
+    "M500 900 L500 650 Q500 510 630 420 Q700 350 700 300 L900 300 L900 430",
+
+    "Rainwater Harvesting Tank":
+    "M500 900 L500 650 L500 800 L850 800",
+
+    "Water Tank":
+    "M500 900 L500 650 Q500 510 630 420 Q700 350 700 300 L900 300 L900 430",
+
+    "Biogas Tank":
+    "M500 900 L500 650 L500 800 L350 800",
+
+    "Biogas Shed":
+    "M500 900 L500 850 L220 850",
+
+    "Waste Water Purification Tank":
+    "M500 900 L500 850 L220 850",
+
+    "Road Bridge":
+    "M500 900 L500 650 Q500 510 630 420"
+
+};
+
+function selectPlace(place) {
+    document.getElementById("destination").value = place;
+    showRoute();
+}
+
+function showRoute() {
+
+    const place = document.getElementById("destination").value;
+    const route = document.getElementById("route");
+    const message = document.getElementById("message");
+
+    document.querySelectorAll(".marker").forEach(m => {
+        m.classList.remove("active");
+    });
+
+    if (!place) {
+        route.style.display = "none";
+        message.textContent = "Please select a destination.";
+        return;
+    }
+
+    if (place === "Main Entrance") {
+        route.style.display = "none";
+        message.textContent = "You are at Main Entrance.";
+        return;
+    }
+
+    const path = routes[place];
+
+    if (!path) {
+        route.style.display = "none";
+        message.textContent = "Route not available yet.";
+        return;
+    }
+
+    route.setAttribute("d", path);
+    route.style.display = "block";
+
+    message.textContent = "Main Entrance → " + place;
+
+    document.querySelectorAll(".marker").forEach(m => {
+        if (m.textContent.trim().toLowerCase().includes(place.toLowerCase())) {
+            m.classList.add("active");
+        }
+    });
+}
+
+const initialPlace = new URLSearchParams(window.location.search).get("place");
+
+if (initialPlace) {
+    const dropdown = document.getElementById("destination");
+    const matching = [...dropdown.options].find(
+        option => option.text.toLowerCase() === initialPlace.trim().toLowerCase()
+    );
+
+    if (matching) {
+        dropdown.value = matching.value;
+        showRoute();
+    }
+}
+
+</script>
 
 </body>
 </html>
