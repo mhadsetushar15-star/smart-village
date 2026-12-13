@@ -1,58 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smart Village Search</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shirgaon Smart Village</title>
 
     <style>
         body {
-            font-family: Arial;
+            margin: 0;
+            font-family: Arial, sans-serif;
             background: #eaf3ee;
+            color: #26352b;
+        }
+
+        header {
+            background: #176b3a;
+            color: white;
             text-align: center;
-            padding: 30px 15px;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 8px 0 0;
         }
 
         .container {
-            background: white;
-            max-width: 450px;
-            margin: 50px auto;
-            padding: 30px;
-            border-radius: 15px;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 15px;
         }
 
-        h1 { color: #176b3a; }
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
 
         input {
-            width: 90%;
+            width: 100%;
             padding: 14px;
-            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
             box-sizing: border-box;
+            font-size: 16px;
         }
 
-        button {
+        .search-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
             background: #176b3a;
             color: white;
-            padding: 14px 30px;
-            border: 0;
+            border: none;
             border-radius: 8px;
+            font-size: 16px;
+        }
+
+        h2 {
+            color: #176b3a;
+            text-align: center;
+        }
+
+        .places {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .place-form {
+            margin: 0;
+        }
+
+        .place-btn {
+            width: 100%;
+            min-height: 95px;
+            background: white;
+            border: 1px solid #d6e5d9;
+            border-radius: 12px;
+            padding: 15px 8px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #245b38;
+            cursor: pointer;
+        }
+
+        .place-btn span {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .place-btn:active {
+            background: #dcefe1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #66756a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 380px) {
+            .places {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>🌿 Smart Village</h1>
-        <h3>Find Your Village Location</h3>
+
+<header>
+    <h1>🌿 SHIRGAON</h1>
+    <h3>SMART VILLAGE</h3>
+    <p>Explore Your Village</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <h2>Find Your Location</h2>
 
         <form action="/map" method="GET">
-            <input name="place"
-            placeholder="Enter Hospital, School or House No."
-            required>
+            <input
+                type="text"
+                name="place"
+                placeholder="Search Hospital, School, House..."
+                required>
 
-            <br>
-            <button type="submit">Search Location</button>
+            <button class="search-btn" type="submit">
+                Search Location
+            </button>
         </form>
     </div>
+
+    <h2>Village Places</h2>
+
+    <div class="places">
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Hospital">
+                <span>🏥</span>Hospital
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="School">
+                <span>🏫</span>School
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Houses">
+                <span>🏠</span>Houses
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Farming">
+                <span>🌾</span>Farming
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Water Tank">
+                <span>💧</span>Water Tank
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Waste Management">
+                <span>♻️</span>Waste Management
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Gram Panchayat">
+                <span>🏛️</span>Gram Panchayat
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Rainwater Harvesting">
+                <span>🌧️</span>Rainwater Harvesting
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Temple">
+                <span>🛕</span>Temple
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Drip Irrigation System">
+                <span>🌱</span>Drip Irrigation
+            </button>
+        </form>
+
+        <form class="place-form" action="/map" method="GET">
+            <button class="place-btn" name="place" value="Hydropower Research">
+                <span>⚡</span>Hydropower Research
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<footer>
+    © Shirgaon Smart Village Project
+</footer>
+
 </body>
 </html>
